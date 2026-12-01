@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Message</title>
+</head>
+
+<body>
+
+    <input type="text" id="username" placeholder="Your name">
+
+    <input type="text" id="userinput" placeholder="Text message">
+
+    <button onclick="showText()">Send</button>
+
+    <div id="chat"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+
+        const username = document.getElementById('username');
+        const input = document.getElementById('userinput');
+        const chat = document.getElementById('chat');
+
+        const socket = io();
+
+        function showText() {
+
+            if (input.value.trim() === '') {
+                return;
+            }
+
+            const message = username.value + ': ' + input.value;
+
+            socket.emit('chat message', message);
+
+            input.value = '';
+        }
+
+        socket.on('chat message', function(message) {
+
+            const newMessage = document.createElement('p');
+
+            newMessage.textContent = message;
+
+            chat.appendChild(newMessage);
+
+        });
+
+        input.addEventListener('keypress', function(e) {
+
+            if (e.key === 'Enter') {
+                showText();
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
